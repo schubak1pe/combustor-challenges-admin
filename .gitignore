@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/var/
+backend/var-game/
+*.db
+*.db-wal
+*.db-shm
+.env
+admin-app/dist/
+admin-app/build/combustor-admin/
+admin-app/tests/smoke-*.png

@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "CatalogEntry": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "default": "",
+          "title": "Category",
+          "type": "string"
+        },
+        "type": {
+          "default": "",
+          "title": "Type",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Index"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Properties"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "CatalogEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "game_version": {
+      "default": "",
+      "title": "Game Version",
+      "type": "string"
+    },
+    "game_hash": {
+      "default": "",
+      "title": "Game Hash",
+      "type": "string"
+    },
+    "exported_at": {
+      "default": "",
+      "title": "Exported At",
+      "type": "string"
+    },
+    "unity_version": {
+      "default": "",
+      "title": "Unity Version",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "materials": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Materials",
+      "type": "array"
+    },
+    "gases": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Gases",
+      "type": "array"
+    },
+    "reactions": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Reactions",
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Components",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/CatalogEntry"
+      },
+      "title": "Metrics",
+      "type": "array"
+    }
+  },
+  "title": "CatalogPayloadIn",
+  "type": "object"
+}

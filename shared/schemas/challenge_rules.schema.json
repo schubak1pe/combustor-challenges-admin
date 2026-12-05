@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "NumericLimits": {
+      "properties": {
+        "max_injectors": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Injectors"
+        },
+        "max_injector_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Injector Rate"
+        },
+        "max_total_injector_rate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Total Injector Rate"
+        },
+        "max_wall_cells": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Wall Cells"
+        },
+        "min_thrust": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Thrust"
+        },
+        "max_thrust": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Thrust"
+        },
+        "min_efficiency": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Efficiency"
+        }
+      },
+      "title": "NumericLimits",
+      "type": "object"
+    },
+    "RequiredComponent": {
+      "properties": {
+        "kind": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "min_count": {
+          "default": 1,
+          "maximum": 999,
+          "minimum": 0,
+          "title": "Min Count",
+          "type": "integer"
+        },
+        "max_count": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Count"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "RequiredComponent",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "allowed_tools": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Tools",
+      "type": "array"
+    },
+    "forbidden_tools": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Tools",
+      "type": "array"
+    },
+    "allowed_materials": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Materials",
+      "type": "array"
+    },
+    "forbidden_materials": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Materials",
+      "type": "array"
+    },
+    "allowed_gases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Gases",
+      "type": "array"
+    },
+    "forbidden_gases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Gases",
+      "type": "array"
+    },
+    "required_components": {
+      "items": {
+        "$ref": "#/$defs/RequiredComponent"
+      },
+      "title": "Required Components",
+      "type": "array"
+    },
+    "limits": {
+      "$ref": "#/$defs/NumericLimits"
+    }
+  },
+  "title": "ChallengeRules",
+  "type": "object"
+}

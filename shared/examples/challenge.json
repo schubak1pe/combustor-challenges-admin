@@ -1,0 +1,37 @@
+{
+  "title": "Week 12 — Thrust under pressure",
+  "description": "Build an engine that produces as much thrust as possible while staying inside the material budget.",
+  "instructions": "Use only the allowed parts. Keep every injector at or below 120 mol/s. Press FINISH when the engine is ready; warnings do not block construction.",
+  "difficulty": "hard",
+  "starts_on": "2026-12-07",
+  "rules": {
+    "allowed_tools": ["Wall", "Generator", "Valve", "Piston", "Filter", "Turbine", "OneWay", "Igniter"],
+    "forbidden_tools": ["BlackHole"],
+    "allowed_materials": ["Steel", "Ceramic", "Titanium", "Inconel"],
+    "forbidden_materials": ["Uranium", "Lead"],
+    "allowed_gases": ["Fuel", "Oxidizer", "Air"],
+    "forbidden_gases": ["Riftfire", "Brimstone"],
+    "required_components": [
+      { "kind": "Generator", "min_count": 1, "max_count": 4 },
+      { "kind": "Valve", "min_count": 1, "max_count": null }
+    ],
+    "limits": {
+      "max_injectors": 4,
+      "max_injector_rate": 120.0,
+      "max_total_injector_rate": 400.0,
+      "max_wall_cells": 6000,
+      "min_thrust": 100.0,
+      "max_thrust": null,
+      "min_efficiency": 0.35
+    }
+  },
+  "objectives": [
+    {
+      "id": "obj-1",
+      "title": "Reach 300 N of thrust",
+      "description": "The probe must read at least 300 N.",
+      "metric": "Thrust",
+      "target": 300.0
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "$defs": {
+    "EngineComponentIn": {
+      "properties": {
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "gas": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gas"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": true,
+          "title": "Properties"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EngineComponentIn",
+      "type": "object"
+    },
+    "EngineSnapshotIn": {
+      "properties": {
+        "grid": {
+          "additionalProperties": true,
+          "title": "Grid",
+          "type": "object"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/EngineComponentIn"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "wall_cells": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Wall Cells",
+          "type": "object"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "title": "EngineSnapshotIn",
+      "type": "object"
+    },
+    "ObjectiveResultIn": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "completed": {
+          "default": false,
+          "title": "Completed",
+          "type": "boolean"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "ObjectiveResultIn",
+      "type": "object"
+    },
+    "ValidationReportIn": {
+      "properties": {
+        "passed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Passed",
+          "type": "array"
+        },
+        "violations": {
+          "items": {
+            "$ref": "#/$defs/ViolationIn"
+          },
+          "title": "Violations",
+          "type": "array"
+        },
+        "objectives": {
+          "items": {
+            "$ref": "#/$defs/ObjectiveResultIn"
+          },
+          "title": "Objectives",
+          "type": "array"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "generated_at": {
+          "default": "",
+          "title": "Generated At",
+          "type": "string"
+        }
+      },
+      "title": "ValidationReportIn",
+      "type": "object"
+    },
+    "ViolationIn": {
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "severity": {
+          "default": "warning",
+          "enum": [
+            "warning",
+            "info",
+            "error"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EngineComponentIn"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rule_id",
+        "message"
+      ],
+      "title": "ViolationIn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "challenge_id": {
+      "title": "Challenge Id",
+      "type": "string"
+    },
+    "mod_version": {
+      "default": "",
+      "title": "Mod Version",
+      "type": "string"
+    },
+    "game_version": {
+      "default": "",
+      "title": "Game Version",
+      "type": "string"
+    },
+    "game_hash": {
+      "default": "",
+      "title": "Game Hash",
+      "type": "string"
+    },
+    "submitted_at_client": {
+      "default": "",
+      "title": "Submitted At Client",
+      "type": "string"
+    },
+    "engine": {
+      "$ref": "#/$defs/EngineSnapshotIn"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "report": {
+      "$ref": "#/$defs/ValidationReportIn"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "challenge_id"
+  ],
+  "title": "SubmissionPayloadIn",
+  "type": "object"
+}
